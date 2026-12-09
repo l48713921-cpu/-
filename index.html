@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کلاسینو | کلاس آنلاین</title>
+<style>
+:root{--bg:#101827;--panel:#172337;--panel2:#1d2c43;--line:#2b3d56;--text:#eef4ff;--muted:#9fb0c8;--blue:#3985f6;--green:#20b887;--red:#e45c68}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:14px}
+button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#263852;color:var(--text);border-radius:10px;padding:10px 13px}button:hover{filter:brightness(1.15)}
+.top{height:62px;background:#131f31;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px}
+.brand{font-size:19px;font-weight:bold}.brand span{color:#65a4ff}.roomname{color:var(--muted)}
+.layout{height:calc(100vh - 62px);display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;padding:12px;min-height:570px}
+.main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stage{background:#0b1422;border:1px solid var(--line);border-radius:14px;min-height:210px;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;align-content:center}
+.tile{position:relative;background:linear-gradient(145deg,#243b59,#17263a);border:1px solid #344b69;border-radius:12px;min-height:145px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#3c5f8e;font-size:24px}.tile label{position:absolute;bottom:9px;right:10px;background:#101b2bcc;padding:6px 9px;border-radius:7px}
+.boardbox{background:#fff;border-radius:14px;min-height:210px;flex:1;position:relative;overflow:hidden}.boardhead{position:absolute;z-index:2;top:8px;right:10px;color:#24364e;background:#ffffffdd;padding:7px 10px;border-radius:8px}.boardbox canvas{width:100%;height:100%;display:block;touch-action:none}
+.tools{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:14px}.tools button{min-width:88px}.tools .primary{background:var(--blue);border-color:var(--blue)}.tools .danger{background:#692d3b;border-color:#88404b}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden}.tabs{display:flex;border-bottom:1px solid var(--line)}.tabs button{flex:1;border:0;border-radius:0;background:transparent;padding:14px 5px;color:var(--muted)}.tabs button.active{color:#fff;border-bottom:2px solid var(--blue)}
+.panel{padding:13px;overflow:auto;flex:1}.person{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}.mini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#314c70}.status{margin-right:auto;color:#58d4a9;font-size:12px}
+.messages{display:flex;flex-direction:column;gap:10px}.msg{background:var(--panel2);padding:9px 11px;border-radius:10px;line-height:1.8}.msg b{color:#86b8ff}.send{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line)}.send input{min-width:0;flex:1;background:#0e1929;border:1px solid var(--line);border-radius:9px;color:white;padding:10px}
+.note{color:var(--muted);font-size:12px;line-height:1.8;padding:8px 12px}.hidden{display:none!important}
+@media(max-width:800px){.layout{height:auto;min-height:calc(100vh - 62px);grid-template-columns:1fr;padding:8px}.stage{min-height:260px}.boardbox{min-height:230px}.side{min-height:360px}.top{padding:0 10px}.roomname{display:none}}
+</style></head>
+<body>
+<header class="top"><div class="brand">کلاس<span>ینو</span></div><div class="roomname">اتاق کلاس هشتم • کلاس آنلاین</div><div><span style="color:#67d8b1">●</span> <span id="clock">متصل</span></div></header>
+<div class="layout">
+<main class="main">
+<section class="stage">
+<div class="tile" id="teacherTile"><div class="avatar">👨‍🏫</div><label>معلم • میزبان</label></div>
+<div class="tile" id="youTile"><div class="avatar">🙂</div><video id="localVideo" autoplay playsinline muted class="hidden"></video><label>شما</label></div>
+</section>
+<section class="boardbox"><div class="boardhead">تخته سفید کلاس</div><canvas id="board"></canvas></section>
+<div class="tools">
+<button id="micBtn">🎙️ میکروفون</button><button id="camBtn">📷 دوربین</button><button id="shareBtn">🖥️ اشتراک صفحه</button><button id="clearBtn">🧽 پاک‌کردن تخته</button><button class="danger" id="leaveBtn">خروج از کلاس</button>
+</div>
+<div class="note">نسخه نمایشی: دوربین، تخته و گفت‌وگوی محلی قابل آزمایش‌اند. برای ارتباط زنده چندنفره و اشتراک‌گذاری واقعی بین کاربران، باید سرور ارتباطی و سرویس WebRTC به پروژه متصل شود.</div>
+</main>
+<aside class="side">
+<div class="tabs"><button class="active" data-tab="chat">گفت‌وگو</button><button data-tab="people">افراد حاضر (۲)</button></div>
+<div class="panel" id="chatPanel"><div class="messages" id="messages"><div class="msg"><b>سیستم</b><br>به کلاس آنلاین خوش آمدید.</div><div class="msg"><b>معلم</b><br>سلام! صدای من را دارید؟</div></div></div>
+<div class="panel hidden" id="peoplePanel"><div class="person"><div class="mini">👨‍🏫</div><div>معلم <small style="color:var(--muted)">میزبان کلاس</small></div><span class="status">● آنلاین</span></div><div class="person"><div class="mini">🙂</div><div>شما <small style="color:var(--muted)">دانش‌آموز</small></div><span class="status">● آنلاین</span></div></div>
+<form class="send" id="sendForm"><input id="chatInput" placeholder="پیام خود را بنویسید..." autocomplete="off"><button class="primary">ارسال</button></form>
+</aside></div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('chatPanel').classList.toggle('hidden',b.dataset.tab!=='chat');$('peoplePanel').classList.toggle('hidden',b.dataset.tab!=='people');$('sendForm').classList.toggle('hidden',b.dataset.tab!=='chat')}));
+$('sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;const d=document.createElement('div');d.className='msg';const n=document.createElement('b');n.textContent='شما';const t=document.createElement('div');t.textContent=v;d.append(n,t);$('messages').append(d);$('chatInput').value='';$('chatPanel').scrollTop=$('chatPanel').scrollHeight});
+let stream=null;
+$('camBtn').onclick=async()=>{try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('localVideo').classList.add('hidden');$('youTile').querySelector('.avatar').classList.remove('hidden');$('camBtn').textContent='📷 دوربین';return}stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('localVideo').srcObject=stream;$('localVideo').classList.remove('hidden');$('youTile').querySelector('.avatar').classList.add('hidden');$('camBtn').textContent='⏹ خاموش‌کردن دوربین'}catch(e){alert('دسترسی دوربین ممکن نشد. اجازه دوربین را در مرورگر بررسی کنید.')}};
+let mic=false;$('micBtn').onclick=async()=>{if(!mic){try{const a=await navigator.mediaDevices.getUserMedia({audio:true});a.getTracks().forEach(t=>t.stop());mic=true;$('micBtn').textContent='🔇 میکروفون روشن';alert('مجوز میکروفون دریافت شد؛ صدای شما هنوز به دیگران پخش نمی‌شود.')}catch(e){alert('دسترسی میکروفون ممکن نشد.')}}else{mic=false;$('micBtn').textContent='🎙️ میکروفون'}};
+$('shareBtn').onclick=async()=>{try{const s=await navigator.mediaDevices.getDisplayMedia({video:true});const w=window.open('','_blank');if(w){w.document.write('<title>پیش‌نمایش اشتراک صفحه</title><video autoplay controls style="width:100%" src=""></video>');w.document.querySelector('video').srcObject=s;}s.getVideoTracks()[0].addEventListener('ended',()=>{});}catch(e){alert('اشتراک‌گذاری صفحه لغو شد یا در این مرورگر پشتیبانی نمی‌شود.')}};
+const c=$('board'),ctx=c.getContext('2d');let drawing=false,last=null;
+function resize(){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#1d3557'}
+window.addEventListener('resize',resize);resize();
+c.addEventListener('pointerdown',e=>{drawing=true;last=[e.offsetX,e.offsetY];c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!drawing)return;ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(e.offsetX,e.offsetY);ctx.stroke();last=[e.offsetX,e.offsetY]});
+['pointerup','pointercancel','pointerleave'].forEach(x=>c.addEventListener(x,()=>drawing=false));
+$('clearBtn').onclick=()=>ctx.clearRect(0,0,c.width,c.height);
+$('leaveBtn').onclick=()=>{if(confirm('از کلاس خارج می‌شوید؟')){if(stream)stream.getTracks().forEach(t=>t.stop());document.body.innerHTML='<div style="font-family:Tahoma;text-align:center;padding:15vh 20px;color:white"><h2>از کلاس خارج شدید</h2><p>برای ورود دوباره، صفحه را بارگذاری کنید.</p><button onclick="location.reload()">ورود دوباره</button></div>'}};
+</script></body></html>
